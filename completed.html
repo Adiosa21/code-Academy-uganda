@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master Completed</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <div class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <main class="dashboard-card shadow-lg">
+                        <header class="text-center mb-4">
+                            <h1 class="fw-bold text-gradient">Completed Tasks</h1>
+                            <p class="text-secondary">Your hall of fame</p>
+                            <a href="index.html" class="btn btn-sm btn-outline-primary mt-2">Back to Dashboard</a>
+                        </header>
+                        
+                        <ul id="completedList" class="list-group list-group-flush custom-scroll"></ul>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const completedList = document.querySelector('#completedList');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const doneTasks = tasks.filter(t => t.completed);
+
+            if (doneTasks.length === 0) {
+                completedList.innerHTML = '<p class="text-center text-muted py-4">No completed tasks yet. Go finish some goals!</p>';
+            } else {
+                doneTasks.forEach(task => {
+                    const li = document.createElement('li');
+                    li.className = 'list-group-item shadow-sm mb-3 border-0 rounded-4 p-3';
+                    li.innerHTML = `<span class="fw-bold text-success">✓</span> <span class="ms-3">${task.text}</span>`;
+                    completedList.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

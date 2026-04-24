@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master  Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html"> Task Master <span style="color: white;">PRO</span>
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto text-center">
+                    <li class="nav-item me-3">
+                        <a class="nav-link active fw-semibold" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white-50 fw-semibold" href="completed.html">History</a>
+                    </li>
+                </ul>
+                <div class="d-none d-lg-block" style="width: 150px;"></div>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <header class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center w-100 mb-2">
+                        <h1 class="fw-800 display-5 m-0"> Welcome back, <span class="text-teal">SARAH!</span> </h1>
+                        <span class="badge rounded-pill shadow-sm px-4 py-2 border" id="navCounter">0 Tasks</span>
+                    </div>
+                    <p class="text-secondary fs-5"> You have <span id="taskCountLarge" class="fw-bold text-dark">0</span> missions pending. </p>
+                </header>
+
+                <main class="workspace-card shadow-lg p-4 p-md-5">
+                    <div class="input-wrapper mb-5 shadow-sm d-flex p-2 border">
+                        <input type="text" id="taskInput" class="form-control border-0 shadow-none" placeholder="What's your next mission?">
+                        <button class="btn btn-teal px-4 fw-bold" id="addBtn">Add Task</button>
+                    </div>
+
+                    <div class="task-section">
+                        <h6 class="text-uppercase fw-800 text-muted small mb-4">Active Missions</h6>
+                        <ul id="taskList" class="list-unstyled"></ul>
+                        
+                        <div id="emptyState" class="text-center py-5 d-none">
+                            <div class="display-1 mb-3 opacity-25">🎯</div>
+                            <p class="text-muted">All clear! Ready for a new goal?</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button id="clearAllBtn" class="btn btn-sm btn-link text-danger text-decoration-none opacity-50">Reset Workspace</button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <div class="snow-container"></div>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://jsdelivr.net" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

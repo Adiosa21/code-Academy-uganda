@@ -1,0 +1,117 @@
+:root {
+    --primary-grad: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+    --teal-dark: #004d4d;
+    --teal-main: #10b981;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #b0e0e6; /* Powderblue */
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.fw-800 { font-weight: 800; }
+.text-teal { color: var(--teal-main); }
+
+/* Navbar */
+.navbar {
+    background-color: #000000 !important;
+    border-bottom: 3px solid #10b9ff;
+}
+
+/* Workspace Card */
+.workspace-card {
+    background: white;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.input-wrapper {
+    background: #f8fafc; 
+    border-radius: 18px;
+    border: 2px solid #e2e8f0;
+}
+
+#taskInput {
+    background: transparent;
+    font-size: 1.1rem;
+}
+
+.btn-teal {
+    background: var(--primary-grad);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    transition: transform 0.2s ease;
+}
+
+.btn-teal:hover {
+    transform: scale(1.05); 
+    color: white;
+}
+
+/* Task Items */
+.list-group-item {
+    background: #f8fafc;
+    margin-bottom: 12px;
+    padding: 1.1rem !important;
+    border-radius: 18px !important;
+    border: 1px solid #f1f5f9 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+.list-group-item:hover {
+    transform: translateY(-3px);
+    background: white !important;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.task-text {
+    font-weight: 600;
+    cursor: pointer;
+    flex-grow: 1;
+    transition: color 0.3s ease;
+}
+
+.completed-task {
+    opacity: 0.5;
+    background: #e2e8f0 !important;
+}
+
+.completed-task .task-text {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+/* Snow */
+.snow-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh); }
+}
+
+/* Counter Badge */
+#navCounter {
+    background-color: white !important;
+    color: var(--teal-dark) !important;
+    font-weight: 700;
+    border-radius: 50px !important;
+    border: 2px solid var(--teal-main) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
